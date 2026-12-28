@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikila V B | Software Developer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Change these colours to restyle the whole site */
+:root{--ink:#f3f6fb;--paper:#07080b;--card:#10131a;--main:#1594ff;--pop:#8f76ff;--muted:#9aa5b8;--line:#252b39;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:400 1.05rem/1.65 Figtree,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.6rem,7vw,5rem)}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:28px}
+h3{font-size:1.35rem;margin-bottom:10px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.wrap{width:min(1100px,100% - 40px);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#f3f5fbee;border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;height:66px}
+.logo{font:800 1.3rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{text-decoration:none;padding-bottom:4px;border-bottom:3px solid transparent}
+nav ul a.on,nav ul a:hover{border-color:var(--pop)}
+#menu{display:none;background:none;border:1px solid var(--ink);border-radius:8px;padding:6px 14px;font:inherit;color:inherit}
+section{padding:80px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.lead{font-size:1.2rem;color:var(--muted);margin:20px 0 28px;max-width:34em}
+.btn{display:inline-block;background:var(--main);color:#fff;border:2px solid var(--main);border-radius:40px;padding:12px 26px;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer;margin:0 8px 8px 0;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.alt{background:none;color:var(--main)}
+.stage{background:var(--main);color:#fff;border-radius:200px 200px 24px 24px;padding:30px 24px 22px}
+.stage svg{width:100%;display:block}
+.stage label{display:grid;grid-template-columns:60px 1fr;gap:10px;font-weight:600}
+input[type=range]{accent-color:var(--pop)}
+.stage p{font-size:.9rem;margin-bottom:8px}
+.arm{transition:transform .25s ease-out}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.goals{display:grid;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-top:14px}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:6px 16px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+#skills .chips li{background:var(--paper)}
+.dark{background:var(--ink);color:#fff}
+.project{color:var(--ink);margin-bottom:24px;align-items:start}
+.award{display:inline-block;background:var(--pop);border-radius:8px;padding:5px 12px;font-weight:600;margin-bottom:14px}
+.project ul:not(.chips){padding-left:20px}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:600;color:var(--main)}
+.timeline{list-style:none;border-left:3px solid var(--main);padding-left:26px}
+.timeline li{margin-bottom:28px}
+form{display:grid;gap:14px}
+input:not([type=range]),textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #aab2cc;border-radius:10px}
+form .btn{justify-self:start}
+footer{background:var(--ink);color:#fff;text-align:center;padding:34px 20px}
+.reveal{opacity:0;transform:translateY(20px);transition:.6s}
+.reveal.show{opacity:1;transform:none}
+/* Dark theme */
+header{background:rgba(7,8,11,.8);backdrop-filter:blur(14px)}
+#home{background:radial-gradient(ellipse 70% 55% at 70% 15%,rgba(21,148,255,.22),transparent),radial-gradient(ellipse 50% 45% at 10% 90%,rgba(143,118,255,.16),transparent)}
+#skills,#contact{background:#0b0d12!important}
+.dark,footer{background:var(--paper);color:var(--ink)}
+footer{border-top:1px solid var(--line)}
+.btn{color:#00111f;border-radius:12px}
+.btn.alt{color:var(--ink);border-color:var(--line)}
+.stage{background:linear-gradient(160deg,#10243d,#17122f);border:1px solid var(--line);border-radius:24px}
+.card{transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--main);transform:translateY(-3px)}
+.award{color:#0b0718}
+input:not([type=range]),textarea{background:var(--card);color:var(--ink);border-color:var(--line)}
+@media(max-width:780px){
+  .grid{grid-template-columns:1fr}
+  section{padding:56px 0}
+  #menu{display:block}
+  nav ul{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--paper);padding:20px;border-bottom:1px solid var(--line)}
+  nav ul.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap">
+  <a class="logo" href="#home">Nikila V B</a>
+  <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul id="links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+</header>
+
+<main>
+<section id="home">
+<div class="wrap grid">
+  <div>
+    <h1>Building ideas into practical solutions.</h1>
+    <p class="lead">I’m Nikila V B, a second-year Computer Science and Engineering student passionate about programming, software development and emerging technologies.</p>
+    <p style="margin-bottom:24px">My goal is to apply my programming fundamentals in a software engineering internship and develop reliable, scalable applications that solve real-world problems.</p>
+    <a class="btn" href="#projects">View my projects</a>
+    <a class="btn alt" href="#contact">Get in touch</a>
+  </div>
+  <div class="stage">
+    <p>Try it: a playful sketch of my hydraulic robotic arm.</p>
+    <svg viewBox="0 0 360 260" role="img" aria-label="Adjustable robotic arm">
+      <rect x="60" y="232" width="100" height="18" rx="6" fill="#fff"/>
+      <g transform="translate(110 232)">
+        <g class="arm" id="a1">
+          <rect x="-9" y="-110" width="18" height="115" rx="9" fill="#ffb52e"/>
+          <g transform="translate(0 -102)">
+            <g class="arm" id="a2">
+              <rect x="-7" y="-92" width="14" height="98" rx="7" fill="#fff"/>
+              <g transform="translate(0 -88)">
+                <path class="arm" id="g1" d="M0 0L-10-14V-32" fill="none" stroke="#ffb52e" stroke-width="7" stroke-linecap="round"/>
+                <path class="arm" id="g2" d="M0 0L10-14V-32" fill="none" stroke="#ffb52e" stroke-width="7" stroke-linecap="round"/>
+                <circle r="8" fill="#16213e"/>
+              </g>
+            </g>
+          </g>
+          <circle cy="-102" r="10" fill="#16213e"/>
+        </g>
+        <circle r="12" fill="#16213e"/>
+      </g>
+    </svg>
+    <label>Lift <input type="range" id="lift" min="-10" max="55" value="15"></label>
+    <label>Reach <input type="range" id="reach" min="10" max="120" value="65"></label>
+    <label>Grip <input type="range" id="grip" min="-5" max="35" value="18"></label>
+  </div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap grid reveal">
+  <div>
+    <h2>A little about me</h2>
+    <p>I am pursuing a Bachelor of Engineering in Computer Science and Engineering at Velalar College of Engineering and Technology, Erode.</p><br>
+    <p>As an enthusiastic learner, I am building a strong foundation in programming, data structures and core computer science concepts. I enjoy exploring new technologies and turning ideas into meaningful projects.</p><br>
+    <p>My academic journey has encouraged me to explore both software and hardware-based engineering concepts, developing technical knowledge alongside practical problem-solving skills.</p>
+    <ul class="chips">
+      <li>Data Science</li><li>Full Stack Development</li><li>Artificial Intelligence</li><li>UI/UX Design</li><li>Software Development</li><li>Problem-Solving</li>
+    </ul>
+  </div>
+  <div class="goals">
+    <div class="card"><h3>Short-term goal</h3><p>Secure a software engineering internship to apply my programming knowledge, gain industry exposure and strengthen my development skills.</p></div>
+    <div class="card"><h3>Long-term goal</h3><p>Design and develop reliable, efficient and scalable software applications that address real-world challenges.</p></div>
+    <div class="card"><h3>Education</h3><p><strong>BE, Computer Science and Engineering</strong><br>Velalar College of Engineering and Technology, Erode<br>II Year, 2025–2029 (expected graduation)</p></div>
+  </div>
+</div>
+</section>
+
+<section id="skills" style="background:#fff">
+<div class="wrap reveal">
+  <h2>Technical skills</h2>
+  <div class="skills">
+    <div><h3>Programming</h3><ul class="chips"><li>C</li><li>C++</li><li>Java</li><li>Python</li></ul></div>
+    <div><h3>Web development</h3><ul class="chips"><li>HTML5</li><li>CSS3</li><li>JavaScript (learning)</li></ul></div>
+    <div><h3>Database</h3><ul class="chips"><li>SQL</li></ul></div>
+    <div><h3>Core computer science</h3><ul class="chips"><li>Data Structures</li></ul></div>
+  </div>
+  <p style="margin-top:28px;color:var(--muted)">Continuously learning and expanding my technical knowledge through practical exploration and development.</p>
+</div>
+</section>
+
+<section id="projects" class="dark">
+<div class="wrap">
+  <h2>Projects</h2>
+  <article class="card project grid reveal">
+    <div>
+      <span class="award">Zentro’26 Hackathon: selected for the second level</span>
+      <h3>Finova: Smart Expense Tracker</h3>
+      <p>A smart expense tracker concept that helps students manage daily expenses, understand spending patterns and improve financial awareness through simple budgeting.</p>
+      <details><summary>The problem it addresses</summary><p>Many students struggle to manage daily expenses and lack awareness of their spending habits. Existing apps can be overly complex for simple everyday budgeting.</p></details>
+    </div>
+    <ul><li>Daily expense management</li><li>Spending habit awareness</li><li>Simple budgeting</li><li>Student-focused financial management</li></ul>
+  </article>
+  <article class="card project grid reveal">
+    <div>
+      <span class="award">Ideafest’25: Overall Second Prize</span>
+      <h3>Hydraulic Powered Robotic Arm</h3>
+      <p>Designed and built a multi-axis robotic arm powered entirely by hydraulic pressure.</p>
+      <details><summary>How it works</summary><p>Using a closed-loop syringe system, I engineered the joint linkages to enable smooth lifting, rotation and gripping of objects without electronic motors.</p></details>
+    </div>
+    <ul><li>Multi-axis robotic arm design</li><li>Hydraulic pressure-based mechanism</li><li>Closed-loop syringe system</li><li>Mechanical joint and linkage design</li><li>Object lifting, rotation and gripping</li></ul>
+  </article>
+</div>
+</section>
+
+<section id="achievements">
+<div class="wrap reveal">
+  <h2>Achievements and activities</h2>
+  <ul class="timeline">
+    <li><h3>Zentro’26 Hackathon</h3><p>Selected for the second level in the Smart Expense Tracker track with Finova.</p></li>
+    <li><h3>Synergia’26</h3><p>Participant, paper presentation on “Impact of Physics on Engineering”, exploring how fundamental physics concepts apply to engineering.</p></li>
+    <li><h3>Ideafest’25</h3><p>Overall Second Prize at the Project Expo for the Hydraulic Powered Robotic Arm.</p></li>
+  </ul>
+</div>
+</section>
+
+<section id="contact" style="background:#fff">
+<div class="wrap grid reveal">
+  <div>
+    <h2>Let’s connect!</h2>
+    <p>I am always interested in learning, exploring new technologies and connecting with people who share an interest in technology and innovation.</p><br>
+    <p>Whether you have an opportunity, a project idea or simply want to connect, feel free to reach out.</p><br>
+    <a href="mailto:nikilabalasubramaniam@gmail.com">nikilabalasubramaniam@gmail.com</a>
+  </div>
+  <form id="form">
+    <input name="name" placeholder="Name" aria-label="Name" required>
+    <input name="email" type="email" placeholder="Email address" aria-label="Email address" required>
+    <input name="subject" placeholder="Subject" aria-label="Subject" required>
+    <textarea name="message" rows="5" placeholder="Message" aria-label="Message" required></textarea>
+    <button class="btn">Open email draft</button>
+    <p id="status" role="status"></p>
+  </form>
+</div>
+</section>
+</main>
+
+<footer>
+  <strong>NIKILA V B</strong>
+  <p>2nd-Year Computer Science &amp; Engineering Undergraduate<br>Learning. Building. Innovating.</p>
+  <p>© 2026 NIKILA V B. All Rights Reserved.</p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Robotic arm sliders
+function moveArm(){
+  const lift = +$('lift').value, reach = +$('reach').value, grip = +$('grip').value;
+  $('a1').style.transform = `rotate(${lift}deg)`;
+  $('a2').style.transform = `rotate(${reach}deg)`;
+  $('g1').style.transform = `rotate(${-grip}deg)`;
+  $('g2').style.transform = `rotate(${grip}deg)`;
+}
+['lift','reach','grip'].forEach(id => $(id).addEventListener('input', moveArm));
+moveArm();
+
+// Mobile menu
+const menu = $('menu'), links = $('links');
+function setMenu(open){
+  links.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+}
+menu.onclick = () => setMenu(!links.classList.contains('open'));
+links.onclick = () => setMenu(false);
+
+// Scroll reveal and active navigation link
+function onScroll(){
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight - 60) el.classList.add('show');
+  });
+  let current = '';
+  document.querySelectorAll('section').forEach(s => {
+    if (s.getBoundingClientRect().top < 140) current = s.id;
+  });
+  links.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.hash === '#' + current));
+}
+addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+// Contact form: opens the visitor's email app
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const body = `${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`;
+  location.href = `mailto:nikilabalasubramaniam@gmail.com?subject=${encodeURIComponent(d.get('subject'))}&body=${encodeURIComponent(body)}`;
+  $('status').textContent = 'If no email app opened, write to nikilabalasubramaniam@gmail.com.';
+};
+</script>
+</body>
+</html>
